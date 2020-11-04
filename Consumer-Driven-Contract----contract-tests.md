@@ -1,1 +1,1 @@
-![Constract test](/images/consumer-driven-contract/CDC-contract-test/Slide2.PNG)
+![Constract test](images/consumer-driven-contract/CDC-contract-test/Slide2.PNG)
