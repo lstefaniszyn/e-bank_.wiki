@@ -6,5 +6,13 @@ image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contra
 
 == Producer / Server / Test
 
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide4.PNG["Producer test structure"]
+
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide5.PNG["Producer layers to test"]
+
+
+
 
 == Consumer / Client / Stub
+
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide6.PNG["Client test structure"]
