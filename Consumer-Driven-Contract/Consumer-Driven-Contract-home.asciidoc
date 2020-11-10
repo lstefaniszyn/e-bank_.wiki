@@ -6,9 +6,13 @@ image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contra
 
 == Producer / Server / Test
 
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide4.PNG["Producer test structure"]
+
 Here is simple contract tests link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/resources/contracts/rest/get_AppStatus_OK_Response.groovy[get_AppStatus_OK_Response.groovy] to run against */api* and to validate response _header_ and _body_
 
-_Producer_ and _consumer_ value is used to difference response when we run test as a producer or as consumer given api
+_Producer_ and _consumer_ value is used to difference response when we run test as a producer or as consumer against given API
+
+The test content was created based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL]
 
 [source, groovy]
 ----
@@ -35,8 +39,10 @@ Contract.make {
 ----
 
 
+To build *contract tests* in comparison to *integration tests* we need to make clear cut off just below _Controller_ application level. 
 
-image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide4.PNG["Producer test structure"]
+*Contract tests* are used to validate request and response API schema and *not the business logic*. Therefore mocking Service/Repository level is a must-have for such tests. 
+
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide5.PNG["Producer layers to test"]
 
@@ -50,6 +56,8 @@ Service / Repository application layer was mocked in : https://github.com/lstefa
 
 During _>mvn test-compile_ goal,  test files are created under 
 _target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ folder, based on given ingredients: 
+
+. Take your link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[OpenAPI file] and start to define request and response schema
 
 . Mocked Service/Repository application layer in  link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[file]
 
