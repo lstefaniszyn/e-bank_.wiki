@@ -1,5 +1,5 @@
 === link:Home[What is in E-bank app?]
 
 === Features:   
-* link:Consumer Driven Contract/Consumer Driven Contract home[Consumer-Driven-Contract]
+* link:Consumer-Driven-Contract/Consumer-Driven-Contract-home[Consumer-Driven-Contract]
 ** link:Core-test-module#features[Core test module functions]
