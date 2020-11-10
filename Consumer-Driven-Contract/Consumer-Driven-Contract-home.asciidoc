@@ -1,4 +1,4 @@
 = Consumer Driven Contract
 
-image:./../images/consumer-driven-contract/Slide2.PNG["Contract test", width="450"]
+image:images/consumer-driven-contract/Slide2.PNG["Contract test", width="450"]
 
