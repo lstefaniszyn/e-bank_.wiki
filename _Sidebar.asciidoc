@@ -2,4 +2,5 @@
 
 === Features:   
 * link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home[Consumer-Driven-Contract]
-** link:Core-test-module#features[Core test module functions]
+** link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home#producer--server--test[Tests for Producer / Server / Test]
+** link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home#consumer--client--stub[Tests for Consumer / Client / Stub]
