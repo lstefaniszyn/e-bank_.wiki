@@ -12,6 +12,40 @@ image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contra
 
 
 
+Service / Repository application layer was mocked in : https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java
+
+
+
+*How to autogenerate contract tests*
+
+During _>mvn test-compile_ goal,  test files are created under 
+_target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ folder, based on given ingredients: 
+
+. Mocked Service/Repository application layer in  link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[file]
+
+. List of contract tests written in link:https://github.com/lstefaniszyn/e-bank_/tree/main/src/test/resources/contracts/rest[Groovy files]
+
+. Tests content was created based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL]
+
+. Maven link:https://github.com/lstefaniszyn/e-bank_/blob/main/pom.xml#L387[pom.xml] file
+[source, xml]
+----
+<plugin>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+    <version>${spring-cloud-contract.version}</version>
+    <extensions>true</extensions>
+    <configuration>
+        <contractsDirectory>${project.basedir}/src/test/resources/contracts</contractsDirectory>
+        <!-- Create package name for your auto-generated tests -->
+        <basePackageForTests>com.example.ebank.api.autogenerate</basePackageForTests>
+        <!-- If there’s a contract under /com/example/ebank/api/<folderName>/*.groovy` then we’ll search for a <folderName>Base.java files -->
+        <packageWithBaseClasses>com.example.ebank.api</packageWithBaseClasses>
+    </configuration>
+</plugin>
+----
+
+
 
 == Consumer / Client / Stub
 
