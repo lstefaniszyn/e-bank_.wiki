@@ -1,4 +1,3 @@
 = Why ? 
 
-image:images/consumer-driven-contract/Slide2.PNG["Contract test"]
-
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide2.PNG["Contract test"]
