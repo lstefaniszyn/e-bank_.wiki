@@ -2,17 +2,29 @@
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide2.PNG["Contract test"]
 
+[TIP]
+*Contract tests* are used to validate request and response API schema and *not the business logic*. 
+
+While building the _Contract tests_ we have to separate _Producer_ and _Consumer_ test scenarios. Response and request input data  differ.
+
+For: 
+
+* _Producer_ we would like to use more regexp approach, to catch any request and response input data structure
+
+While for 
+
+* _Consumer_ we would like to use specific test data 
 
 
 == Producer / Server / Test
+
+Test scenario: 
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide4.PNG["Producer test structure"]
 
 Here is simple contract tests link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/resources/contracts/rest/get_AppStatus_OK_Response.groovy[get_AppStatus_OK_Response.groovy] to run against */api* and to validate response _header_ and _body_
 
-_Producer_ and _consumer_ value is used to difference response when we run test as a producer or as consumer against given API
-
-The test content was created based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL]
+The test content was created based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL] language. 
 
 [source, groovy]
 ----
@@ -39,33 +51,29 @@ Contract.make {
 ----
 
 
-To build *contract tests* in comparison to *integration tests* we need to make clear cut off just below _Controller_ application level. 
-
-*Contract tests* are used to validate request and response API schema and *not the business logic*. Therefore mocking Service/Repository level is a must-have for such tests. 
-
+To build *contract tests* in comparison to *integration tests* we need to make clear cut off just below _Controller_ level. 
+Therefore mocking Service/Repository level is a must-have for such tests. 
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide5.PNG["Producer layers to test"]
 
 
-
-Service / Repository application layer was mocked in : https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java
-
+Service / Repository application layer was mocked here as a example in : link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[Mocked service layer]
 
 
-*How to autogenerate contract tests*
+
+=== How to auto-generate contract tests for producer and consumer
 
 During _>mvn test-compile_ goal,  test files are created under 
 _target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ folder, based on given ingredients: 
 
-. Take your link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[OpenAPI file] and start to define request and response schema
+. Take your link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[OpenAPI file] and start to define request and response schema, based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL]
 
-. Mocked Service/Repository application layer in  link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[file]
+. Mock Service/Repository application layer, like in example link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[Mocked service layer]
 
 . List of contract tests written in link:https://github.com/lstefaniszyn/e-bank_/tree/main/src/test/resources/contracts/rest[Groovy files]
 
-. Tests content was created based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL]
+. Update Maven link:https://github.com/lstefaniszyn/e-bank_/blob/main/pom.xml#L387[pom.xml] file
 
-. Maven link:https://github.com/lstefaniszyn/e-bank_/blob/main/pom.xml#L387[pom.xml] file
 [source, xml]
 ----
 <plugin>
@@ -86,5 +94,7 @@ _target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ fo
 
 
 == Consumer / Client / Stub
+
+Test scenario: : 
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide6.PNG["Client test structure"]
