@@ -1,19 +1,26 @@
 = Why ? 
 
+Consumer-driven contract testing is a way to formalize data schema expectations into a contract between each Consumer-Provider pair. 
+
+Contract testing will keep the APIs you produce and consume from breaking unexpectedly, without any manual intervention needed. This makes integration testing and developing new features much easier.
+
+The *Provider* is an application responsible for publishing an API; 
+while *Client* of the Provider is another application using (consuming) said API.
+
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide2.PNG["Contract test"]
 
 [TIP]
 *Contract tests* are used to validate request and response API schema and *not the business logic*. 
 
-While building the _Contract tests_ we have to separate _Producer_ and _Consumer_ test scenarios. Response and request input data  differ.
+While building the _Contract tests_ we have to separate _Producer_ and _Client_ test scenarios. Response and request input data differ based on context.
 
-For: 
+In case for: 
 
 * _Producer_ we would like to use more regexp approach, to catch any request and response input data structure
 
 While for 
 
-* _Consumer_ we would like to use specific test data 
+* _Client_ we would like to use specific test data 
 
 
 == Producer / Server / Test
@@ -51,7 +58,7 @@ Contract.make {
 ----
 
 
-To build *contract tests* in comparison to *integration tests* we need to make clear cut off just below _Controller_ level. 
+To build *contract tests* in comparison to *integration tests* we need to make, clear cut off, just below _Controller_ level. 
 Therefore mocking Service/Repository level is a must-have for such tests. 
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide5.PNG["Producer layers to test"]
@@ -61,7 +68,7 @@ Service / Repository application layer was mocked here as a example in : link:ht
 
 
 
-=== How to auto-generate contract tests for producer and consumer
+=== How to auto-generate contract tests for producer and client
 
 During _>mvn test-compile_ goal,  test files are created under 
 _target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ folder, based on given ingredients: 
