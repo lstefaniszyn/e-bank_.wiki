@@ -1,3 +1,43 @@
-Auto-generate controller interfaces and data transfer objects (DTO) based on OpenAPI contract.
+=== Auto-generate controller interfaces and data transfer objects (DTO) based on OpenAPI contract.
 
-Files are generated based on https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yml].
+Files are generated using *OpenAPI tools* based on the link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[contract].
+
+Required dependency and configured maven plugin
+....
+<dependency>
+    <groupId>org.openapitools</groupId>
+    <artifactId>openapi-generator</artifactId>
+    <version>${openapitools-version}</version>
+</dependency>
+....
+....
+<plugin>
+    <groupId>org.openapitools</groupId>
+    <artifactId>openapi-generator-maven-plugin</artifactId>
+    <version>${openapitools-version}</version>
+    <executions>
+        <execution>
+            <goals>
+                <goal>generate</goal>
+            </goals>
+            <configuration>
+                <generatorName>spring</generatorName>
+                <inputSpec>${project.basedir}/docs/api/openapi.yml</inputSpec>
+                <configOptions>
+                    <sourceFolder>src/main/java</sourceFolder>
+                    <library>spring-boot</library>
+                    <dateLibrary>java11</dateLibrary>
+                    <java11>true</java11>
+                    <interfaceOnly>true</interfaceOnly>
+                    <skipDefaultInterface>true</skipDefaultInterface>
+                    <useTags>true</useTags>
+                </configOptions>
+                <modelPackage>com.example.ebank.generated.dto</modelPackage>
+                <modelNameSuffix>Dto</modelNameSuffix>
+                <apiPackage>com.example.ebank.generated.api</apiPackage>
+                <generateSupportingFiles>false</generateSupportingFiles>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+....
