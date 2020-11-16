@@ -4,3 +4,4 @@
 * link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home[Consumer Driven Contract]
 ** link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home#producer--server--test[Tests for Producer / Server / Test]
 ** link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home#consumer--client--stub[Tests for Consumer / Client / Stub]
+* link:https://github.com/lstefaniszyn/e-bank_/wiki/Autoupdating-controllers-layer-based-on-OpenAPI-contract[Autoupdating controllers layer based on OpenAPI contract]
