@@ -1,0 +1,3 @@
+Auto-generate controller interfaces and data transfer objects (DTO) based on OpenAPI contract.
+
+We use org.openapitools.openapi-generator to generate files based on openapi.yaml.

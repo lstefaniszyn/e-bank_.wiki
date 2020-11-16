@@ -1,1 +1,0 @@
-Auto-generate controller interfaces and data transfer objects (DTO) based on OpenAPI contract.
