@@ -68,7 +68,7 @@ mvn clean compile
 
 === Where generated files are located?
 
-Auto-generated files are located in `target/generated-sources/openapi`. 
+Auto-generated files are located in `/target/generated-sources/openapi/src/main/java` path. 
 
 The Api interfaces are stored in package `com.example.ebank.generated.api` and DTO in `com.example.ebank.generated.dto`.
 
