@@ -2,6 +2,7 @@
 
 Files are generated using *OpenAPI tools* based on the link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[contract].
 
+== Configuration
 Required dependency and configured maven plugin
 ....
 <dependency>
@@ -41,3 +42,10 @@ Required dependency and configured maven plugin
     </executions>
 </plugin>
 ....
+
+Key configuration properties:
+
+* `configOptions.interfaceOnly=true` - only Api interface is generated
+* `configOptions.skipDefaultInterface=true` - methods in Api interface do not have default implementation
+* `configOptions.useTags=true` - generated Api interfaces corresponds to defined tags
+* `generateSupportingFiles=false` - no supporting files are generated (only api and model)
