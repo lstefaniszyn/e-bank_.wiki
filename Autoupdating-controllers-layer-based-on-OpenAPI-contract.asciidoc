@@ -1,9 +1,15 @@
-=== Auto-generate controller interfaces and data transfer objects (DTO) based on OpenAPI contract.
+:toc:
 
-Files are generated using *OpenAPI tools* based on the link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[contract].
 
-== Configuration
-Required dependency and configured maven plugin
+== About
+
+Applying documentation first approach, we decided to use OpenAPI Specification to define an API contract (link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml]) and consider this file as our primary, preferably the only, source of API structure. 
+To provide the most efficient and consistent way of implementing controllers layer, we took advantage of *OpenAPI tools* to auto-generate controller interfaces and data transfer objects (DTO) based on defined OpenAPI contract.
+
+== Maven configuration
+
+Below you can find required dependency for OpenAPI tools and configured maven plugin
+
 ....
 <dependency>
     <groupId>org.openapitools</groupId>
@@ -43,9 +49,33 @@ Required dependency and configured maven plugin
 </plugin>
 ....
 
-Key configuration properties:
+=== Key configuration properties
 
 * `configOptions.interfaceOnly=true` - only Api interface is generated
 * `configOptions.skipDefaultInterface=true` - methods in Api interface do not have default implementation
 * `configOptions.useTags=true` - generated Api interfaces corresponds to defined tags
 * `generateSupportingFiles=false` - no supporting files are generated (only api and model)
+
+== Auto-generated files
+
+=== How to trigger auto-generation?
+
+To trigger auto-generation you need to compile the project
+
+....
+mvn clean compile
+....
+
+=== Where generated files are located?
+
+Auto-generated files are located in `target/generated-sources/openapi`. The Api interfaces are in package `com.example.ebank.generated.api` and DTO in `com.example.ebank.generated.dto`.
+
+=== What kind of files are generated?
+
+==== Api interfaces
+
+For each tag defined in link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml] the Api interface are generated. They contain all endpoints defined as controller methods with Swagger annotations.
+
+==== Data Transfer Objects
+
+DTO are generated for each schema defined in link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml].
