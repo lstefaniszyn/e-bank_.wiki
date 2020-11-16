@@ -68,14 +68,16 @@ mvn clean compile
 
 === Where generated files are located?
 
-Auto-generated files are located in `target/generated-sources/openapi`. The Api interfaces are in package `com.example.ebank.generated.api` and DTO in `com.example.ebank.generated.dto`.
+Auto-generated files are located in `target/generated-sources/openapi`. 
+
+The Api interfaces are stored in package `com.example.ebank.generated.api` and DTO in `com.example.ebank.generated.dto`.
 
 === What kind of files are generated?
 
 ==== Api interfaces
 
-For each tag defined in link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml] the Api interface are generated. They contain all endpoints defined as controller methods with Swagger annotations.
+For each tag defined in link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml] the Api interface is generated. They contain all endpoints defined as controller methods with Swagger annotations.
 
 ==== Data Transfer Objects
 
-DTO are generated for each schema defined in link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml].
+DTO is generated for each schema defined in link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[openapi.yaml].
