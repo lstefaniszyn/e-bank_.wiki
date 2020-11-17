@@ -135,7 +135,7 @@ public class AppStatusController implements AppApi {
 }
 ....
 
-For more complicated endpoints, it is important to map entities to generated Data Transfer Objects. It can be done easily using link:https://mapstruct.org/[MapStruct] which generates mapping between similar objects.
+For more complicated endpoints, it is important to map entities to generated Data Transfer Objects. It can be done easily using link:https://mapstruct.org/[MapStruct] which generates mapping between similar objects. To see example mappers go to link:https://github.com/lstefaniszyn/e-bank_/tree/main/src/main/java/com/example/ebank/mappers[com/example/ebank/mappers].
 
 
 = Maven configuration
