@@ -105,3 +105,43 @@ _target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ fo
 Test scenario: : 
 
 image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide6.PNG["Client test structure"]
+
+=== Creating contract tests on consumer side using Stub Runner from Spring Cloud Contract
+
+To use stub runner you have to add following dependencies in link:https://github.com/lstefaniszyn/e-bank_/blob/main/pom.xml[pom.xml] file:
+
+[source, xml]
+----
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-contract-stub-runner</artifactId>
+    <version>${spring-cloud-contract.version}</version>
+</dependency>
+----
+
+Then, you need to write some test to verify if contract between consumer and API provider is valid. The code below presents example test class for verifying contract between E-bank application (consumer) and Exchange rate service (provider):
+
+[source, java]
+----
+@RunWith(SpringRunner.class)
+@AutoConfigureStubRunner(ids = "com.example:exchangerate:+:stubs:8095", stubsMode = StubsMode.LOCAL)
+@SpringBootTest(classes = EBankApplication.class, webEnvironment = WebEnvironment.MOCK)
+@ActiveProfiles({ "mock", "it-local" })
+public class ExchangeRateServiceContractTest {
+	
+	@Autowired
+	@Qualifier("feign")
+	private ExternalAPIClient exchangeRateService;
+	
+	@Test
+	public void testExchangerateEndpoint() throws Exception {
+		InlineResponse200Dto response = exchangeRateService.getExchangeRate(Currency.EUR);
+		assertThat(response).isNotNull();
+		assertThat(response.getValue()).isEqualByComparingTo(Double.valueOf("0.90872"));
+	}	
+}
+---- 
+
+The `ids` property in `@AutoConfigureStubRunner` contains a list of generated stubs which are used in this test and specifies:
+
+    
