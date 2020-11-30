@@ -1,0 +1,96 @@
+= Why ? 
+
+To address these questions: 
+* How to proof application layer architecture is not only well defined slide ? 
+* Does it have tangible structure in real coding structure?  
+* How to synchronize diverse team technical skills against design architecture ? 
+
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/arch/Arch_layout_1.png["Architecture layout"]
+
+== How ? 
+== Set tool to address this demand
+
+For this moment we can propose link:https://www.archunit.org/getting-started[ArchUnit]. 
+It can help You to defain this list of link:https://github.com/lstefaniszyn/e-bank_/wiki/Consumer-Driven-Contract-home#consumer--client--stub[questions]  . 
+
+
+Test scenario: 
+
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide4.PNG["Producer test structure"]
+
+Here is simple contract tests link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/resources/contracts/rest/get_AppStatus_OK_Response.groovy[get_AppStatus_OK_Response.groovy] to run against */api* and to validate response _header_ and _body_
+
+The test content was created based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL] language. 
+
+[source, groovy]
+----
+Contract.make {
+	description("""
+""")
+	request {
+		method('GET')
+		url('/api')
+		headers {
+			contentType(applicationJson())
+		}
+	}
+	response {
+		status 200
+		headers {
+			contentType(applicationJson())
+		body(
+            'app-version': $(producer(regex('[0-9]+\\.[0-9]+\\.[0-9]+')), consumer('1.0.0'))
+        )
+		}
+	}
+}
+----
+
+
+To build *contract tests* in comparison to *integration tests* we need to make, clear cut off, just below _Controller_ level. 
+Therefore mocking Service/Repository level is a must-have for such tests. 
+
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide5.PNG["Producer layers to test"]
+
+
+Service / Repository application layer was mocked here as a example in : link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[Mocked service layer]
+
+
+
+=== How to auto-generate contract tests for producer and client
+
+During _>mvn test-compile_ goal,  test files are created under 
+_target\generated-test-sources\contracts\com\example\ebank\api\autogenerate\_ folder, based on given ingredients: 
+
+. Take your link:https://github.com/lstefaniszyn/e-bank_/blob/main/docs/api/openapi.yml[OpenAPI file] and start to define request and response schema, based on link:https://cloud.spring.io/spring-cloud-contract/reference/html/project-features.html#yaml[Contract DSL]
+
+. Mock Service/Repository application layer, like in example link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/api/RestBase.java[Mocked service layer]
+
+. List of contract tests written in link:https://github.com/lstefaniszyn/e-bank_/tree/main/src/test/resources/contracts/rest[Groovy files]
+
+. Update Maven link:https://github.com/lstefaniszyn/e-bank_/blob/main/pom.xml#L387[pom.xml] file
+
+[source, xml]
+----
+<plugin>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+    <version>${spring-cloud-contract.version}</version>
+    <extensions>true</extensions>
+    <configuration>
+        <contractsDirectory>${project.basedir}/src/test/resources/contracts</contractsDirectory>
+        <!-- Create package name for your auto-generated tests -->
+        <basePackageForTests>com.example.ebank.api.autogenerate</basePackageForTests>
+        <!-- If there’s a contract under /com/example/ebank/api/<folderName>/*.groovy` then we’ll search for a <folderName>Base.java files -->
+        <packageWithBaseClasses>com.example.ebank.api</packageWithBaseClasses>
+    </configuration>
+</plugin>
+----
+
+
+
+== Consumer / Client / Stub
+
+Test scenario: : 
+
+image:https://github.com/lstefaniszyn/e-bank_/wiki/images/consumer-driven-contract/Slide6.PNG["Client test structure"]
